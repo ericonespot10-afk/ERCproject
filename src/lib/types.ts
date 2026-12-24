@@ -45,6 +45,10 @@ export interface Settings {
   soundOn: boolean;
   /** Automatic seasonal particles + greeting on the kiosk (see lib/seasonal). Name kept for saved-data compatibility. */
   holidayFlair: boolean;
+  /** Kiosk header title. Empty = DEFAULT_KIOSK_TITLE. */
+  kioskTitle: string;
+  /** Organization / subtitle line. Empty = DEFAULT_ORG_NAME. */
+  orgName: string;
   /** Default recipient for "Send Report" emails. Empty = none saved. */
   recipientEmail: string;
 }
@@ -60,6 +64,22 @@ export interface AppData {
 export const DEFAULT_PROGRAMS = ["Admin Training", "Trades Prep", "Job Readiness", "General / Drop-In"];
 
 export const DEFAULT_ADMIN_PIN = "1234";
+export const DEFAULT_KIOSK_TITLE = "ERC Training Program Attendance";
+export const DEFAULT_ORG_NAME = "Employment Resource Center";
+export const BRAND_MAX_LENGTH = 80;
+
+export interface Brand {
+  title: string;
+  org: string;
+}
+
+/** The title + organization to display, falling back to the defaults when left blank. */
+export function brandOf(settings: Pick<Settings, "kioskTitle" | "orgName">): Brand {
+  return {
+    title: settings.kioskTitle.trim() || DEFAULT_KIOSK_TITLE,
+    org: settings.orgName.trim() || DEFAULT_ORG_NAME,
+  };
+}
 export const DEFAULT_LABEL = "Attendee";
 
 export type LogStatus = "Completed" | "On Site" | "Missing Sign-Out" | "Auto Sign-Out";

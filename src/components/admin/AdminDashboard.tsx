@@ -10,7 +10,7 @@ import TodayTab from "./TodayTab";
 import { labelsOf, type Notify } from "./shared";
 import { dateKey, daysBetween, formatDateTime } from "@/lib/time";
 import { useNow } from "@/lib/useNow";
-import type { AppData } from "@/lib/types";
+import { brandOf, type AppData } from "@/lib/types";
 
 type Tab = "today" | "people" | "reports";
 
@@ -89,7 +89,7 @@ export default function AdminDashboard({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icon.svg" alt="" className="h-10 w-10 shrink-0 sm:h-12 sm:w-12" />
             <div className="min-w-0">
-              <h1 className="text-xl leading-tight font-bold sm:text-2xl">ERC Attendance Kiosk — Admin</h1>
+              <h1 className="text-xl leading-tight font-bold sm:text-2xl">{brandOf(data.settings).title} — Admin</h1>
               <div className="mt-1 flex flex-wrap items-center gap-3 text-sm">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 font-semibold text-brand-800 ring-1 ring-brand-200">
                   <span className="h-2 w-2 rounded-full bg-brand-500" aria-hidden />

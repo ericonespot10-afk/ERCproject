@@ -2,7 +2,7 @@ import type { PrintJob } from "../PrintArea";
 import { makeLabels, type Labels } from "@/lib/labels";
 import { buildCsv, downloadFile, emailBody, openMail, rangeLabel, rowsInRange, summarize } from "@/lib/reports";
 import { formatKeyLong } from "@/lib/time";
-import type { AppData } from "@/lib/types";
+import { brandOf, type AppData } from "@/lib/types";
 
 export type Notify = (message: string, tone?: "success" | "error") => void;
 
@@ -20,6 +20,7 @@ export function dailyJob(data: AppData, todayKey: string, now: number): PrintJob
     summary: summarize(rows),
     printedAt: now,
     L: labelsOf(data),
+    brand: brandOf(data.settings),
   };
 }
 
@@ -33,6 +34,7 @@ export function periodJob(data: AppData, title: string, fromKey: string, toKey: 
     summary: summarize(rows),
     printedAt: now,
     L: labelsOf(data),
+    brand: brandOf(data.settings),
   };
 }
 
@@ -73,8 +75,9 @@ export function sendReport(
     if (onSite) extra.push(`Still on site when sent: ${onSite}`);
     if (autos) extra.push(`Auto sign-outs at closing: ${autos}`);
   }
-  const subject = `ERC ${L.One} Attendance — ${opts.title} (${rangeLabel(opts.from, opts.to)})`;
-  const body = emailBody({ title: opts.title, fromKey: opts.from, toKey: opts.to, summary, filename, L, extra });
+  const brand = brandOf(data.settings);
+  const subject = `${brand.title} — ${opts.title} (${rangeLabel(opts.from, opts.to)})`;
+  const body = emailBody({ title: opts.title, fromKey: opts.from, toKey: opts.to, summary, filename, L, brand, extra });
   const to = data.settings.recipientEmail;
   openMail(to, subject, body);
   notify(

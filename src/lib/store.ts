@@ -9,6 +9,7 @@ import {
   type Settings,
   type Student,
   type ThemeId,
+  BRAND_MAX_LENGTH,
   DEFAULT_ADMIN_PIN,
   DEFAULT_LABEL,
   DEFAULT_PROGRAMS,
@@ -79,6 +80,11 @@ function parseLog(v: unknown): LogEntry | null {
   };
 }
 
+/** Trimmed, single-line, length-capped branding text. Blank means "use the default". */
+function cleanBrand(v: unknown): string {
+  return isStr(v) ? v.replace(/\s+/g, " ").trim().slice(0, BRAND_MAX_LENGTH) : "";
+}
+
 function parseSettings(v: unknown): Settings {
   const s = isObj(v) ? v : {};
   const programs = Array.isArray(s.programs)
@@ -92,6 +98,8 @@ function parseSettings(v: unknown): Settings {
     theme: isTheme(s.theme) ? s.theme : "emerald",
     soundOn: s.soundOn !== false,
     holidayFlair: s.holidayFlair !== false,
+    kioskTitle: cleanBrand(s.kioskTitle),
+    orgName: cleanBrand(s.orgName),
     recipientEmail: isStr(s.recipientEmail) && isEmail(s.recipientEmail.trim()) ? s.recipientEmail.trim() : "",
   };
 }
@@ -424,7 +432,7 @@ export function setAdminPin(pin: string): Result {
 }
 
 export function updateSettings(
-  patch: Partial<Pick<Settings, "participantLabel" | "theme" | "soundOn" | "holidayFlair" | "recipientEmail">>,
+  patch: Partial<Pick<Settings, "participantLabel" | "theme" | "soundOn" | "holidayFlair" | "kioskTitle" | "orgName" | "recipientEmail">>,
 ): Result {
   const data = current();
   const next: Settings = { ...data.settings };
@@ -435,6 +443,8 @@ export function updateSettings(
   }
   if (patch.soundOn !== undefined) next.soundOn = patch.soundOn;
   if (patch.holidayFlair !== undefined) next.holidayFlair = patch.holidayFlair;
+  if (patch.kioskTitle !== undefined) next.kioskTitle = cleanBrand(patch.kioskTitle);
+  if (patch.orgName !== undefined) next.orgName = cleanBrand(patch.orgName);
   if (patch.recipientEmail !== undefined) {
     const e = patch.recipientEmail.trim();
     if (e && !isEmail(e)) return { ok: false, error: "That doesn't look like a valid email address." };
@@ -485,7 +495,7 @@ export const BACKUP_APP_ID = "erc-attendance-kiosk";
 
 export function buildBackup(): string {
   const data = current();
-  const { programs, participantLabel, theme, soundOn, holidayFlair, recipientEmail } = data.settings;
+  const { programs, participantLabel, theme, soundOn, holidayFlair, kioskTitle, orgName, recipientEmail } = data.settings;
   return JSON.stringify(
     {
       app: BACKUP_APP_ID,
@@ -493,7 +503,7 @@ export function buildBackup(): string {
       exportedAt: new Date().toISOString(),
       students: data.students,
       logs: data.logs,
-      settings: { programs, participantLabel, theme, soundOn, holidayFlair, recipientEmail },
+      settings: { programs, participantLabel, theme, soundOn, holidayFlair, kioskTitle, orgName, recipientEmail },
       background: data.background,
     },
     null,
@@ -546,6 +556,8 @@ export function parseBackup(text: string): { ok: true; backup: ParsedBackup } | 
         ...(has("theme") && { theme: parsed.theme }),
         ...(has("soundOn") && { soundOn: parsed.soundOn }),
         ...(has("holidayFlair") && { holidayFlair: parsed.holidayFlair }),
+        ...(has("kioskTitle") && { kioskTitle: parsed.kioskTitle }),
+        ...(has("orgName") && { orgName: parsed.orgName }),
         ...(has("recipientEmail") && { recipientEmail: parsed.recipientEmail }),
       },
       background: "background" in raw ? (isBackground(raw.background) ? raw.background : null) : undefined,

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import type { Labels } from "@/lib/labels";
 import type { PeriodSummary, ReportRow } from "@/lib/reports";
+import type { Brand } from "@/lib/types";
 import { fmtHours, formatDateTime, formatKeyShort, formatTime } from "@/lib/time";
 
 export interface PrintJob {
@@ -13,6 +14,7 @@ export interface PrintJob {
   summary: PeriodSummary;
   printedAt: number;
   L: Labels;
+  brand: Brand;
 }
 
 const th = "border border-black px-2 py-1 text-left font-bold";
@@ -93,7 +95,10 @@ export default function PrintArea({ job }: { job: PrintJob | null }) {
   return (
     <div className="print-area hidden bg-white text-black print:block">
       <header className="border-b-2 border-black pb-2">
-        <h1 className="text-[16pt] font-bold">Employment Resource Center — {L.One} Attendance Log</h1>
+        <h1 className="text-[16pt] font-bold">{job.brand.title}</h1>
+        <p className="text-[11pt] font-semibold">
+          {job.brand.org} — {L.One} Attendance Log
+        </p>
         <div className="mt-1 flex justify-between text-[10pt]">
           <span>{job.subtitle}</span>
           <span>Printed {formatDateTime(job.printedAt)} (Mountain Time)</span>

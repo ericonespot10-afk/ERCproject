@@ -7,6 +7,7 @@ import Kiosk from "./Kiosk";
 import PrintArea, { type PrintJob } from "./PrintArea";
 import { useAppData } from "@/lib/store";
 import { THEMES } from "@/lib/themes";
+import { brandOf } from "@/lib/types";
 
 export default function App() {
   const data = useAppData();
@@ -25,6 +26,11 @@ export default function App() {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta && t) meta.setAttribute("content", t.header === "#ffffff" ? t.brand : t.header);
   }, [theme]);
+
+  const tabTitle = data ? brandOf(data.settings).title : null;
+  useEffect(() => {
+    if (tabTitle) document.title = tabTitle;
+  }, [tabTitle]);
 
   if (!data) {
     return (

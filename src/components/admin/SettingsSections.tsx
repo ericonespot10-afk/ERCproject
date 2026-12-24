@@ -26,7 +26,7 @@ import {
 } from "@/lib/store";
 import { THEMES } from "@/lib/themes";
 import { fileStamp, formatDateTime, formatKeyShort, isDateKey } from "@/lib/time";
-import type { AppData } from "@/lib/types";
+import { BRAND_MAX_LENGTH, brandOf, DEFAULT_KIOSK_TITLE, DEFAULT_ORG_NAME, type AppData } from "@/lib/types";
 
 const sec = `${card} scroll-mt-56`;
 const h2 = "text-2xl font-bold text-ink-900";
@@ -49,6 +49,28 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
     const r = updateSettings({ recipientEmail: email });
     if (r.ok) notify(email.trim() ? `Reports will be addressed to ${email.trim()}.` : "Saved recipient email cleared.");
     else notify(r.error, "error");
+  };
+
+  /* --- branding (kiosk title + organization) --- */
+  const [kioskTitle, setKioskTitle] = useState(brandOf(s).title);
+  const [orgName, setOrgName] = useState(brandOf(s).org);
+  const brandDirty = kioskTitle.trim() !== brandOf(s).title || orgName.trim() !== brandOf(s).org;
+  const saveBrand = () => {
+    // Saving the default text (or a blank box) stores "", so the default keeps applying.
+    const t = kioskTitle.trim() === DEFAULT_KIOSK_TITLE ? "" : kioskTitle;
+    const o = orgName.trim() === DEFAULT_ORG_NAME ? "" : orgName;
+    const r = updateSettings({ kioskTitle: t, orgName: o });
+    if (!r.ok) return notify(r.error, "error");
+    const b = brandOf({ kioskTitle: t, orgName: o });
+    setKioskTitle(b.title);
+    setOrgName(b.org);
+    notify(`Header updated: “${b.title}” · ${b.org}`);
+  };
+  const resetBrand = () => {
+    updateSettings({ kioskTitle: "", orgName: "" });
+    setKioskTitle(DEFAULT_KIOSK_TITLE);
+    setOrgName(DEFAULT_ORG_NAME);
+    notify("Header reset to the default title and organization.");
   };
 
   /* --- label --- */
@@ -208,7 +230,56 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
       {/* Appearance */}
       <section id="sec-appearance" className={sec}>
         <h2 className={h2}>Appearance</h2>
-        <p className={help}>Color scheme for the kiosk and dashboard. Printed sheets always stay black on white.</p>
+
+        <h3 className="mt-4 text-xl font-bold text-ink-900">Header Branding</h3>
+        <p className="text-base text-ink-600">
+          Shown in the kiosk header, on printed sheets and in report emails. Leave a box blank to use the default.
+        </p>
+        <form
+          className="mt-3 grid max-w-4xl grid-cols-1 gap-4 md:grid-cols-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            saveBrand();
+          }}
+        >
+          <div>
+            <label className={label} htmlFor="kiosk-title">
+              Kiosk Title
+            </label>
+            <input
+              id="kiosk-title"
+              className={input}
+              maxLength={BRAND_MAX_LENGTH}
+              placeholder={DEFAULT_KIOSK_TITLE}
+              value={kioskTitle}
+              onChange={(e) => setKioskTitle(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className={label} htmlFor="org-name">
+              Organization / Subtitle
+            </label>
+            <input
+              id="org-name"
+              className={input}
+              maxLength={BRAND_MAX_LENGTH}
+              placeholder={DEFAULT_ORG_NAME}
+              value={orgName}
+              onChange={(e) => setOrgName(e.target.value)}
+            />
+          </div>
+          <div className="flex flex-wrap gap-3 md:col-span-2">
+            <button type="submit" className={btn.primary} disabled={!brandDirty}>
+              Save Header
+            </button>
+            <button type="button" className={btn.secondary} disabled={!s.kioskTitle && !s.orgName} onClick={resetBrand}>
+              Reset to Default
+            </button>
+          </div>
+        </form>
+
+        <h3 className="mt-6 border-t border-ink-200 pt-5 text-xl font-bold text-ink-900">Color Scheme</h3>
+        <p className="text-base text-ink-600">Color scheme for the kiosk and dashboard. Printed sheets always stay black on white.</p>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" role="radiogroup" aria-label="Color scheme">
           {THEMES.map((t) => {
             const active = s.theme === t.id;

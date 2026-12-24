@@ -1,7 +1,7 @@
 import type { Labels } from "./labels";
 import { studentName } from "./store";
 import { fmtHours, formatKeyShort, formatTime, hoursBetween } from "./time";
-import type { AppData, LogEntry, LogStatus } from "./types";
+import type { AppData, Brand, LogEntry, LogStatus } from "./types";
 
 export interface ReportRow {
   logId: string;
@@ -173,11 +173,13 @@ export function emailBody(opts: {
   summary: PeriodSummary;
   filename: string;
   L: Labels;
+  brand: Brand;
   extra?: string[];
 }): string {
-  const { title, fromKey, toKey, summary: s, filename, L } = opts;
+  const { title, fromKey, toKey, summary: s, filename, L, brand } = opts;
   const lines = [
-    `Employment Resource Center — ${L.One} Attendance Report`,
+    brand.title,
+    `${brand.org} — ${L.One} Attendance Report`,
     `${title}: ${rangeLabel(fromKey, toKey)}${fromKey === toKey ? "" : ` (${fromKey} to ${toKey})`}`,
     ``,
     `Total ${L.many}: ${s.uniqueStudents}`,

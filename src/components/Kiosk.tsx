@@ -9,7 +9,7 @@ import { currentSeason, SEASON_GREETING } from "@/lib/seasonal";
 import { findActiveByPin, openEntryToday, recentAction, signIn, signOut } from "@/lib/store";
 import { dateKey, formatClock, formatLongDate, formatTime, fmtHours, hoursBetween, zonedCalendar } from "@/lib/time";
 import { useNow } from "@/lib/useNow";
-import type { AppData, Student } from "@/lib/types";
+import { brandOf, type AppData, type Student } from "@/lib/types";
 
 type Phase =
   | { kind: "entry" }
@@ -66,6 +66,7 @@ export default function Kiosk({ data, onAdmin, paused = false }: { data: AppData
   const [phase, setPhase] = useState<Phase>({ kind: "entry" });
   const sound = data.settings.soundOn;
   const bg = data.background;
+  const brand = brandOf(data.settings);
   const now = useNow(60_000);
   const today = now ? dateKey(now) : null;
   const lastCloseout = useLastCloseout();
@@ -157,8 +158,8 @@ export default function Kiosk({ data, onAdmin, paused = false }: { data: AppData
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="" className="h-11 w-11 shrink-0 md:h-14 md:w-14 lg:h-16 lg:w-16" draggable={false} />
           <div className="min-w-0">
-            <h1 className="text-xl leading-tight font-extrabold tracking-tight sm:text-2xl md:text-3xl lg:text-4xl">ERC Training Program Attendance</h1>
-            <p className="text-sm opacity-80 md:text-base lg:text-lg">Employment Resource Center</p>
+            <h1 className="text-xl leading-tight font-extrabold tracking-tight sm:text-2xl md:text-3xl lg:text-4xl">{brand.title}</h1>
+            <p className="text-sm opacity-80 md:text-base lg:text-lg">{brand.org}</p>
           </div>
         </div>
         <Clock />
