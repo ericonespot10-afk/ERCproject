@@ -181,7 +181,7 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
         <h2 className={h2}>Report Recipient Email</h2>
         <p className={help}>“Send Daily Report” and “Send Period Report” will address the email here automatically.</p>
         <form
-          className="mt-4 flex max-w-2xl gap-3"
+          className="mt-4 flex max-w-2xl flex-col gap-3 sm:flex-row"
           onSubmit={(e) => {
             e.preventDefault();
             saveEmail();
@@ -209,7 +209,7 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
       <section id="sec-appearance" className={sec}>
         <h2 className={h2}>Appearance</h2>
         <p className={help}>Color scheme for the kiosk and dashboard. Printed sheets always stay black on white.</p>
-        <div className="mt-4 grid grid-cols-4 gap-4" role="radiogroup" aria-label="Color scheme">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" role="radiogroup" aria-label="Color scheme">
           {THEMES.map((t) => {
             const active = s.theme === t.id;
             return (
@@ -255,7 +255,7 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
           >
             {!data.background && "Default background"}
           </div>
-          <div className="flex-1">
+          <div className="min-w-64 flex-1">
             <h3 className="text-xl font-bold text-ink-900">Kiosk Background Image</h3>
             <p className="text-base text-ink-600">
               Photos are automatically resized (max 1600px wide) and compressed so they stay small. Text always sits on a frosted card so it
@@ -283,7 +283,7 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
       </section>
 
       {/* Label + sound */}
-      <div id="sec-wording" className="grid scroll-mt-56 grid-cols-2 gap-6">
+      <div id="sec-wording" className="grid scroll-mt-56 grid-cols-1 gap-6 lg:grid-cols-2">
         <section className={card}>
           <h2 className={h2}>Participant Label</h2>
           <p className={help}>
@@ -335,7 +335,7 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
         <section className={card}>
           <h2 className={h2}>Sound Chime</h2>
           <p className={help}>A soft chime plays when someone signs in or out. Works offline.</p>
-          <div className="mt-5 flex items-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center gap-4">
             <button
               type="button"
               role="switch"
@@ -356,12 +356,41 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
             </button>
           </div>
         </section>
+
+        <section className={`${card} lg:col-span-2`}>
+          <h2 className={h2}>Seasonal Holiday Flair</h2>
+          <p className={help}>
+            Gentle falling snow and a holiday greeting on the kiosk from December 1 to January 5. It switches itself off after January 5, never
+            shows over a custom background image, and never appears on printed sheets.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={s.holidayFlair}
+              aria-label="Seasonal holiday flair"
+              onClick={() => {
+                updateSettings({ holidayFlair: !s.holidayFlair });
+                notify(s.holidayFlair ? "Holiday flair off." : "Holiday flair on.");
+              }}
+              className={`relative h-14 w-28 shrink-0 rounded-full transition ${s.holidayFlair ? "bg-brand-600" : "bg-ink-300"}`}
+            >
+              <span
+                className={`absolute top-1.5 left-1.5 h-11 w-11 rounded-full bg-white shadow transition-transform ${s.holidayFlair ? "translate-x-14" : ""}`}
+              />
+            </button>
+            <span className="text-2xl font-bold text-ink-900">{s.holidayFlair ? "On" : "Off"}</span>
+            {s.holidayFlair && data.background && (
+              <span className="text-base text-ink-500">Hidden while a custom background image is set.</span>
+            )}
+          </div>
+        </section>
       </div>
 
       {/* Admin PIN */}
       <section id="sec-pin" className={sec}>
         <h2 className={h2}>Change Admin PIN</h2>
-        <div className="mt-4 grid max-w-3xl grid-cols-3 gap-4">
+        <div className="mt-4 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
           {pinInput("cur-pin", curPin, setCurPin, "Current PIN")}
           {pinInput("new-pin1", newPin, setNewPin, "New PIN")}
           {pinInput("new-pin2", newPin2, setNewPin2, "Confirm New PIN")}
@@ -378,7 +407,7 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
       </section>
 
       {/* Backup / restore */}
-      <div id="sec-backup" className="grid scroll-mt-56 grid-cols-2 gap-6">
+      <div id="sec-backup" className="grid scroll-mt-56 grid-cols-1 gap-6 lg:grid-cols-2">
         <section className={card}>
           <h2 className={h2}>Full JSON Backup</h2>
           <p className={help}>
@@ -404,14 +433,14 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
       </div>
 
       {/* Clear logs + programs */}
-      <div id="sec-clear" className="grid scroll-mt-56 grid-cols-2 gap-6">
+      <div id="sec-clear" className="grid scroll-mt-56 grid-cols-1 gap-6 lg:grid-cols-2">
         <section className={`${card} border-red-200`}>
           <h2 className="text-2xl font-bold text-red-900">Clear Old Logs (Keep All {L.Many} &amp; PINs)</h2>
           <p className={help}>
             Deletes attendance entries dated <strong>before</strong> the date below. Every {L.one} profile and PIN stays intact.
           </p>
-          <div className="mt-4 flex items-end gap-4">
-            <div className="flex-1">
+          <div className="mt-4 flex flex-wrap items-end gap-4">
+            <div className="min-w-48 flex-1">
               <label className={label} htmlFor="cutoff">
                 Delete logs dated before
               </label>

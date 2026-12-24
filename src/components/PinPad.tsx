@@ -12,7 +12,7 @@ interface Props {
 
 function BackspaceIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
       <path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z" strokeLinejoin="round" />
       <path d="m12 9 6 6m0-6-6 6" strokeLinecap="round" />
     </svg>
@@ -64,12 +64,13 @@ export default function PinPad({ value, onChange, length = 4, disabled = false, 
     onChange(value + d);
   };
 
-  const h = size === "lg" ? "h-20" : "h-16";
-  const digit = size === "lg" ? "text-4xl" : "text-3xl";
-  const base = `${h} select-none rounded-2xl font-semibold shadow-sm transition active:scale-[0.97] disabled:opacity-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300`;
+  const h = size === "lg" ? "h-16 sm:h-20" : "h-16";
+  const digit = size === "lg" ? "text-3xl sm:text-4xl" : "text-3xl";
+  // Each key keeps a comfortable touch target and never shrinks below 64×60px, so labels can't collide.
+  const base = `${h} min-h-[60px] min-w-[64px] select-none overflow-hidden rounded-2xl font-semibold shadow-sm transition active:scale-[0.97] disabled:opacity-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300`;
 
   return (
-    <div className="grid grid-cols-3 gap-4" role="group" aria-label="PIN keypad">
+    <div className="grid grid-cols-[repeat(3,minmax(64px,1fr))] gap-3 sm:gap-4" role="group" aria-label="PIN keypad">
       {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
         <button
           key={d}
@@ -85,7 +86,7 @@ export default function PinPad({ value, onChange, length = 4, disabled = false, 
         type="button"
         disabled={disabled || value.length === 0}
         onClick={() => onChange("")}
-        className={`${base} border-2 border-ink-200 bg-ink-100 text-xl uppercase tracking-wide text-ink-700 active:bg-ink-200`}
+        className={`${base} border-2 border-ink-200 bg-ink-100 px-1 text-base whitespace-nowrap uppercase tracking-wide text-ink-700 sm:text-xl active:bg-ink-200`}
       >
         Clear
       </button>

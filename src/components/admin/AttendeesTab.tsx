@@ -260,7 +260,7 @@ export default function AttendeesTab({ data, today, notify }: { data: AppData; t
 
       <section className={`${card} p-0!`}>
         <div className="flex flex-wrap items-center gap-4 border-b border-ink-200 p-5">
-          <div className="relative min-w-72 flex-1">
+          <div className="relative w-full min-w-0 flex-1 sm:w-auto sm:min-w-72">
             <svg viewBox="0 0 24 24" className="pointer-events-none absolute top-1/2 left-4 h-6 w-6 -translate-y-1/2 text-ink-400" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" strokeLinecap="round" />
@@ -274,7 +274,7 @@ export default function AttendeesTab({ data, today, notify }: { data: AppData; t
               aria-label={`Search ${L.many}`}
             />
           </div>
-          <select className={`${input} w-64!`} value={filter} onChange={(e) => setFilter(e.target.value as Filter)} aria-label="Filter">
+          <select className={`${input} w-full! sm:w-64!`} value={filter} onChange={(e) => setFilter(e.target.value as Filter)} aria-label="Filter">
             <option value="active">Active {L.many}</option>
             <option value="archived">Archived / hidden ({archivedCount})</option>
             <option value="all">All {L.many}</option>

@@ -6,6 +6,7 @@ import type { PrintJob } from "../PrintArea";
 import { btn, card } from "../ui";
 import EntryModal from "./EntryModal";
 import { dailyJob, downloadDailyCsv, labelsOf, sendReport, type Notify } from "./shared";
+import { markCloseoutDone } from "@/lib/closeout";
 import { closeEntry, deleteEntry, signOutAllToday, studentName } from "@/lib/store";
 import { rowsInRange, summarize, type ReportRow } from "@/lib/reports";
 import { fmtHours, formatKeyLong, formatKeyShort, formatTime, hoursBetween } from "@/lib/time";
@@ -81,7 +82,7 @@ export default function TodayTab({
     <div className="space-y-6">
       {/* Headline + daily report actions */}
       <section className={`${card} flex flex-wrap items-center justify-between gap-5`}>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center gap-5">
           <div
             className={`flex min-w-40 flex-col items-center rounded-2xl px-6 py-3 ${onSiteIds.size ? "bg-brand-700 text-on-brand" : "bg-ink-100 text-ink-700"}`}
             role="status"
@@ -91,7 +92,7 @@ export default function TodayTab({
             <span className="mt-1 text-base font-semibold">Currently On-Site</span>
           </div>
           <div>
-            <h2 className="text-3xl font-bold text-ink-900">{formatKeyLong(today)}</h2>
+            <h2 className="text-2xl font-bold text-ink-900 sm:text-3xl">{formatKeyLong(today)}</h2>
             <p className="mt-1 text-base text-ink-600">
               {recipient ? (
                 <>
@@ -107,11 +108,21 @@ export default function TodayTab({
           <button
             type="button"
             className={`${btn.primary} min-h-16 px-7 text-xl`}
-            onClick={() => sendReport(data, { kind: "daily", title: "Daily Report", from: today, to: today, today }, notify)}
+            onClick={() => {
+              sendReport(data, { kind: "daily", title: "Daily Report", from: today, to: today, today }, notify);
+              markCloseoutDone(today);
+            }}
           >
             ✉ Send Daily Report
           </button>
-          <button type="button" className={btn.secondary} onClick={() => onPrint(dailyJob(data, today, now || Date.now()))}>
+          <button
+            type="button"
+            className={btn.secondary}
+            onClick={() => {
+              onPrint(dailyJob(data, today, now || Date.now()));
+              markCloseoutDone(today);
+            }}
+          >
             Print Daily Sheet
           </button>
           <button
@@ -119,6 +130,7 @@ export default function TodayTab({
             className={btn.secondary}
             onClick={() => {
               downloadDailyCsv(data, today);
+              markCloseoutDone(today);
               notify("Daily CSV downloaded.");
             }}
           >
@@ -127,7 +139,7 @@ export default function TodayTab({
         </div>
       </section>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className={card}>
             <div className="text-base font-medium text-ink-500">{s.label}</div>
@@ -142,7 +154,7 @@ export default function TodayTab({
           <p className="mt-1 text-red-800">These {L.many} forgot to sign out. Set a sign-out time so their hours count.</p>
           <ul className="mt-3 divide-y divide-red-200">
             {stale.map((l) => (
-              <li key={l.id} className="flex items-center justify-between gap-4 py-2">
+              <li key={l.id} className="flex flex-wrap items-center justify-between gap-4 py-2">
                 <span className="text-lg text-red-950">
                   <strong>{studentName(data, l)}</strong> — {formatKeyShort(l.dateKey)}, signed in {formatTime(l.signIn)} ({l.program})
                 </span>

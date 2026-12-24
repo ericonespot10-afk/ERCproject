@@ -207,3 +207,40 @@ input[type="time"] {
     break-inside: avoid;
   }
 }
+
+/* Holiday season snow (kiosk only). */
+.seasonal-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: var(--color-ink-300);
+  box-shadow: 0 0 6px var(--color-ink-200);
+  animation-name: seasonal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+[data-theme="midnight"] .seasonal-flake {
+  background: #e2e8f0;
+  box-shadow: none;
+}
+@keyframes seasonal-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), 105dvh, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-snow {
+    display: none;
+  }
+}
+@media print {
+  .seasonal-snow,
+  .seasonal-accent,
+  .closeout-reminder {
+    display: none !important;
+  }
+}

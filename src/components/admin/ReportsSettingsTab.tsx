@@ -81,7 +81,7 @@ export default function ReportsSettingsTab({
 
       <section id="sec-reports" className={`${card} scroll-mt-56`}>
         <h2 className="text-2xl font-bold text-ink-900">Period Reports</h2>
-        <div className="mt-4 grid grid-cols-4 gap-3" role="radiogroup" aria-label="Report period">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup" aria-label="Report period">
           {presets.map((p) => (
             <button
               key={p.id}
@@ -89,7 +89,7 @@ export default function ReportsSettingsTab({
               role="radio"
               aria-checked={preset === p.id}
               onClick={() => setPreset(p.id)}
-              className={`${preset === p.id ? btn.primary : btn.secondary} min-h-16`}
+              className={`${preset === p.id ? btn.primary : btn.secondary} min-h-16 whitespace-normal! text-center`}
             >
               {p.label}
             </button>
@@ -97,7 +97,7 @@ export default function ReportsSettingsTab({
         </div>
 
         {preset === "custom" && (
-          <div className="mt-5 grid max-w-2xl grid-cols-2 gap-4">
+          <div className="mt-5 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className={label} htmlFor="rep-from">
                 From
@@ -120,7 +120,7 @@ export default function ReportsSettingsTab({
             <p className="mt-5 text-lg text-ink-700">
               <strong>{title}:</strong> {rangeLabel(from, to)}
             </p>
-            <div className="mt-4 grid grid-cols-4 gap-4">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {[
                 { l: `Total ${L.Many}`, v: summary.uniqueStudents },
                 { l: "Days attended", v: summary.studentDays },
@@ -165,8 +165,8 @@ export default function ReportsSettingsTab({
               </span>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-6">
-              <div>
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="min-w-0 overflow-x-auto">
                 <h3 className="mb-2 text-lg font-bold text-ink-800">By Program</h3>
                 <table className="w-full text-left text-base">
                   <thead className="bg-ink-50 text-ink-600">

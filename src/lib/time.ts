@@ -74,6 +74,12 @@ export function dateKey(ms: number): string {
   return `${p.y}-${pad(p.m)}-${pad(p.d)}`;
 }
 
+/** Month (1-12), day of month and hour (0-23) for the given instant, in Edmonton time. */
+export function zonedCalendar(ms: number): { month: number; day: number; hour: number } {
+  const p = zonedParts(ms);
+  return { month: p.m, day: p.d, hour: p.h };
+}
+
 /** HH:MM (24h) for <input type="time">, in Edmonton time. */
 export function timeInputValue(ms: number): string {
   const p = zonedParts(ms);

@@ -21,7 +21,7 @@ export default function Modal({ title, onClose, children, footer, width = "md" }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-6 print:hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-6 print:hidden"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -34,8 +34,8 @@ export default function Modal({ title, onClose, children, footer, width = "md" }
           width === "lg" ? "max-w-3xl" : "max-w-xl"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-ink-200 px-7 py-4">
-          <h2 className="text-2xl font-bold text-ink-900">{title}</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-ink-200 px-5 py-3 sm:px-7 sm:py-4">
+          <h2 className="text-xl font-bold text-ink-900 sm:text-2xl">{title}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -45,8 +45,8 @@ export default function Modal({ title, onClose, children, footer, width = "md" }
             ×
           </button>
         </div>
-        <div className="overflow-y-auto px-7 py-6">{children}</div>
-        {footer && <div className="flex justify-end gap-3 border-t border-ink-200 bg-ink-50 px-7 py-4">{footer}</div>}
+        <div className="overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">{children}</div>
+        {footer && <div className="flex flex-wrap justify-end gap-3 border-t border-ink-200 bg-ink-50 px-5 py-4 sm:px-7">{footer}</div>}
       </div>
     </div>
   );
