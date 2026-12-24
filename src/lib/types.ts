@@ -43,7 +43,7 @@ export interface Settings {
   participantLabel: string;
   theme: ThemeId;
   soundOn: boolean;
-  /** Automatic snow + greeting on the kiosk from Dec 1 to Jan 5 (Edmonton). Staff can turn it off. */
+  /** Automatic seasonal particles + greeting on the kiosk (see lib/seasonal). Name kept for saved-data compatibility. */
   holidayFlair: boolean;
   /** Default recipient for "Send Report" emails. Empty = none saved. */
   recipientEmail: string;

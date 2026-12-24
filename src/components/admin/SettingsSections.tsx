@@ -358,20 +358,21 @@ export default function SettingsSections({ data, today, notify }: { data: AppDat
         </section>
 
         <section className={`${card} lg:col-span-2`}>
-          <h2 className={h2}>Seasonal Holiday Flair</h2>
+          <h2 className={h2}>Seasonal Flair</h2>
           <p className={help}>
-            Gentle falling snow and a holiday greeting on the kiosk from December 1 to January 5. It switches itself off after January 5, never
-            shows over a custom background image, and never appears on printed sheets.
+            A gentle, date-based touch on the kiosk with a matching greeting: snow for the holidays (Dec 1 – Jan 5), drifting petals in spring
+            (Mar 20 – Jun 20), soft sparkles in summer (Jun 21 – Sep 21) and falling leaves in fall (Sep 22 – Nov 30). Nothing shows Jan 6 – Mar
+            19. It never covers a custom background image and never appears on printed sheets.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <button
               type="button"
               role="switch"
               aria-checked={s.holidayFlair}
-              aria-label="Seasonal holiday flair"
+              aria-label="Seasonal flair"
               onClick={() => {
                 updateSettings({ holidayFlair: !s.holidayFlair });
-                notify(s.holidayFlair ? "Holiday flair off." : "Holiday flair on.");
+                notify(s.holidayFlair ? "Seasonal flair off." : "Seasonal flair on.");
               }}
               className={`relative h-14 w-28 shrink-0 rounded-full transition ${s.holidayFlair ? "bg-brand-600" : "bg-ink-300"}`}
             >

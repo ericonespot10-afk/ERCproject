@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import PinPad, { PinDots } from "./PinPad";
-import Snowfall from "./Snowfall";
+import SeasonalFlair from "./SeasonalFlair";
 import { playChime } from "@/lib/chime";
 import { useLastCloseout } from "@/lib/closeout";
-import { HOLIDAY_GREETING, isHolidaySeason } from "@/lib/seasonal";
+import { currentSeason, SEASON_GREETING } from "@/lib/seasonal";
 import { findActiveByPin, openEntryToday, recentAction, signIn, signOut } from "@/lib/store";
 import { dateKey, formatClock, formatLongDate, formatTime, fmtHours, hoursBetween, zonedCalendar } from "@/lib/time";
 import { useNow } from "@/lib/useNow";
@@ -70,8 +70,9 @@ export default function Kiosk({ data, onAdmin, paused = false }: { data: AppData
   const today = now ? dateKey(now) : null;
   const lastCloseout = useLastCloseout();
 
-  // Holiday flair: Dec 1 – Jan 5 (Edmonton), only on the default background, and only if staff left it on.
-  const holiday = !!now && !bg && data.settings.holidayFlair && isHolidaySeason(now);
+  // Seasonal flair (Edmonton dates), only on the default background, and only if staff left it on.
+  const season = now && !bg && data.settings.holidayFlair ? currentSeason(now) : null;
+  const greeting = season ? SEASON_GREETING[season] : null;
 
   // Closeout nudge: after 4 PM, someone signed in today, and the daily report hasn't been printed/downloaded/sent.
   const closeoutDue =
@@ -149,7 +150,7 @@ export default function Kiosk({ data, onAdmin, paused = false }: { data: AppData
       style={bg ? { backgroundImage: `url(${bg})` } : undefined}
       onContextMenu={(e) => e.preventDefault()}
     >
-      {holiday && <Snowfall />}
+      {season && <SeasonalFlair season={season} />}
 
       <header className="relative z-10 flex flex-col gap-3 border-b-4 border-accent bg-header px-4 py-3 text-on-header shadow-sm sm:px-6 md:flex-row md:items-center md:justify-between md:gap-6 lg:px-10 lg:py-4">
         <div className="flex min-w-0 items-center gap-3 md:gap-4">
@@ -169,11 +170,11 @@ export default function Kiosk({ data, onAdmin, paused = false }: { data: AppData
             <div className="text-center">
               <h2 className="text-4xl font-bold text-ink-900 lg:text-5xl">Welcome!</h2>
               <p className="mt-3 text-xl text-ink-600 lg:mt-4 lg:text-2xl">Enter your 4-digit PIN to sign in or out.</p>
-              {holiday && (
+              {greeting && (
                 <p className="seasonal-accent mt-3 text-lg font-semibold text-brand-700 lg:text-xl">
-                  <span aria-hidden>❄ </span>
-                  {HOLIDAY_GREETING}
-                  <span aria-hidden> ❄</span>
+                  <span aria-hidden>{greeting.icon} </span>
+                  {greeting.text}
+                  <span aria-hidden> {greeting.icon}</span>
                 </p>
               )}
               <div className="mt-6 lg:mt-10">

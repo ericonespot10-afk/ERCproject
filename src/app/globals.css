@@ -208,21 +208,38 @@ input[type="time"] {
   }
 }
 
-/* Holiday season snow (kiosk only). */
-.seasonal-flake {
+/* Seasonal flair (kiosk only): snow, petals, sparkles, leaves. */
+.seasonal-particle {
   position: absolute;
-  top: -12px;
-  border-radius: 9999px;
-  background: var(--color-ink-300);
-  box-shadow: 0 0 6px var(--color-ink-200);
+  top: -24px;
   animation-name: seasonal-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
 }
+.seasonal-flake {
+  border-radius: 9999px;
+  background: var(--color-ink-300);
+  box-shadow: 0 0 6px var(--color-ink-200);
+}
 [data-theme="midnight"] .seasonal-flake {
   background: #e2e8f0;
   box-shadow: none;
+}
+.seasonal-petal {
+  border-radius: 80% 0 80% 0;
+  animation-name: seasonal-fall-spin;
+}
+.seasonal-leaf {
+  border-radius: 0 80% 0 80%;
+  animation-name: seasonal-fall-spin;
+}
+.seasonal-sparkle {
+  top: auto;
+  bottom: -12px;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px 2px rgb(250 204 21 / 0.45);
+  animation-name: seasonal-rise;
 }
 @keyframes seasonal-fall {
   from {
@@ -232,13 +249,35 @@ input[type="time"] {
     transform: translate3d(var(--drift, 0px), 105dvh, 0);
   }
 }
+@keyframes seasonal-fall-spin {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), 105dvh, 0) rotate(var(--spin, 360deg));
+  }
+}
+@keyframes seasonal-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), -105dvh, 0) scale(1);
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .seasonal-snow {
+  .seasonal-layer {
     display: none;
   }
 }
 @media print {
-  .seasonal-snow,
+  .seasonal-layer,
   .seasonal-accent,
   .closeout-reminder {
     display: none !important;
