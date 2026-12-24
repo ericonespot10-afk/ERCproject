@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/*
+ * Semantic colour tokens. Components use brand-*, ink-*, surface, header, on-header, on-brand
+ * and accent; each [data-theme] below swaps the palette. Print output uses literal black/white
+ * only, so themes never affect paper.
+ */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* ERC Emerald (default) */
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-brand-950: #022c22;
+
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+  --color-ink-950: #020617;
+
+  --color-surface: #ffffff;
+  --color-on-brand: #ffffff;
+  --color-header: #ffffff;
+  --color-on-header: #0f172a;
+  --color-accent: #10b981;
+}
+
+[data-theme="skygold"] {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+  --color-header: #1e3a8a;
+  --color-on-header: #ffffff;
+  --color-accent: #f5b301;
+}
+
+[data-theme="earth"] {
+  --color-brand-50: #fdf4ef;
+  --color-brand-100: #fbe5d8;
+  --color-brand-200: #f5c7ad;
+  --color-brand-300: #eda07b;
+  --color-brand-400: #e2774b;
+  --color-brand-500: #d2592c;
+  --color-brand-600: #b94721;
+  --color-brand-700: #9a3a1d;
+  --color-brand-800: #7c311d;
+  --color-brand-900: #652b1b;
+  --color-brand-950: #36130b;
+
+  --color-ink-50: #faf7f2;
+  --color-ink-100: #f3eee6;
+  --color-ink-200: #e7e0d5;
+  --color-ink-300: #d6cdbf;
+  --color-ink-400: #a8a093;
+  --color-ink-500: #78716c;
+  --color-ink-600: #57534e;
+  --color-ink-700: #44403c;
+  --color-ink-800: #292524;
+  --color-ink-900: #1c1917;
+  --color-ink-950: #0c0a09;
+
+  --color-surface: #fffdf9;
+  --color-header: #f3ebdf;
+  --color-on-header: #1c1917;
+  --color-accent: #d97706;
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+
+  /* Tints become dark, text shades become light, button shades stay bright. */
+  --color-brand-50: #083344;
+  --color-brand-100: #0e4f5f;
+  --color-brand-200: #155e75;
+  --color-brand-300: #0e7490;
+  --color-brand-400: #06b6d4;
+  --color-brand-500: #22d3ee;
+  --color-brand-600: #22d3ee;
+  --color-brand-700: #22d3ee;
+  --color-brand-800: #67e8f9;
+  --color-brand-900: #a5f3fc;
+  --color-brand-950: #cffafe;
+
+  --color-ink-50: #0b1220;
+  --color-ink-100: #1a2540;
+  --color-ink-200: #2a3754;
+  --color-ink-300: #3e4c6b;
+  --color-ink-400: #7b8aa8;
+  --color-ink-500: #a3b0c8;
+  --color-ink-600: #c7d1e2;
+  --color-ink-700: #dde4ef;
+  --color-ink-800: #eef2f8;
+  --color-ink-900: #f8fafc;
+  --color-ink-950: #ffffff;
+
+  --color-surface: #111a2e;
+  --color-on-brand: #04232b;
+  --color-header: #020617;
+  --color-on-header: #f8fafc;
+  --color-accent: #34d399;
+
+  /* Alert tints (red / amber boxes, pills) adapted for dark backgrounds. */
+  --color-red-50: #3b0d0d;
+  --color-red-100: #4c1414;
+  --color-red-200: #7f1d1d;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-red-900: #fee2e2;
+  --color-red-950: #fff1f1;
+  --color-amber-50: #3a2a06;
+  --color-amber-100: #4a3508;
+  --color-amber-200: #78560c;
+  --color-amber-300: #a16207;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+}
+
+html,
+body {
+  /* Stop pull-to-refresh and edge back/forward swipe navigation on the kiosk tablet. */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select,
+a {
+  touch-action: manipulation;
+}
+
+/* The public kiosk screen: no text selection, no long-press callouts, no drag. */
+.kiosk-surface {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.kiosk-surface img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@page {
+  size: letter portrait;
+  margin: 0.5in;
+}
+
+@media print {
+  /* Always crisp black-on-white paper: ignore themes, dark mode and background photos. */
+  :root,
+  [data-theme] {
+    color-scheme: light !important;
+  }
+  html,
+  body,
+  [data-theme] {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+  }
+  .print-area {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  .print-area * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #000 !important;
+    box-shadow: none !important;
+  }
+  .print-area thead {
+    display: table-header-group;
+  }
+  .print-area tr {
+    break-inside: avoid;
+  }
+}

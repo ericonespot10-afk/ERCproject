@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ERC Attendance">
+  <rect width="512" height="512" rx="112" fill="#047857"/>
+  <circle cx="256" cy="256" r="158" fill="#ecfdf5"/>
+  <circle cx="256" cy="256" r="158" fill="none" stroke="#6ee7b7" stroke-width="14"/>
+  <g fill="#047857">
+    <circle cx="256" cy="130" r="11"/>
+    <circle cx="382" cy="256" r="11"/>
+    <circle cx="256" cy="382" r="11"/>
+    <circle cx="130" cy="256" r="11"/>
+  </g>
+  <path d="M184 262l50 50 96-110" fill="none" stroke="#047857" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
